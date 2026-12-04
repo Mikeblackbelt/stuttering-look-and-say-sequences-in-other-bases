@@ -1,6 +1,7 @@
-# Stuttering look-and-say sequences in other bases
+# Stuttering look and say sequences in other bases: a finer splitting, a cyclotomic factor, and symmetric Galois groups
 
 **Author:** Michael Matiychenko
+**Contact for this paper:** mem10068@nyu.edu
 **Status:** work in progress (December 2026). A paper is in preparation.
 
 ## What this is
@@ -40,13 +41,13 @@ by a second, independent method. "Proved" means there is a written proof.
    reduces to x - 1, and the large irreducible factor is unchanged.
 
 To my knowledge none of these appears in the literature. If you know otherwise, please
-open an issue; that is exactly the kind of feedback this page is for.
+write to the address above or open an issue; that is exactly the kind of feedback this page is for.
 
 ## What is not here, and why
 
 The proofs, the polynomials, the certificates and the code are being kept private until the
 paper is posted. They are available on request to anyone who wants to check the claims:
-open an issue on this repository.
+write to mem10068@nyu.edu or open an issue on this repository.
 
 ## Verifying the record
 
