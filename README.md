@@ -50,26 +50,48 @@ write to the address above or open an issue.
 | Path | Contents |
 |------|----------|
 | [`paper/paper.tex`](paper/paper.tex) | The paper (LaTeX, `amsart`). |
-| [`computation/`](computation) | The programs and, for each base 2 to 20, a file `base<b>.json` with the polynomial (coefficients, constant term first) and its Galois certificate. |
+| [`code/`](code) | The programs. |
+| [`data/`](data) | For each base 2 to 20, a file `base<b>.json` with the polynomial and its Galois certificate; see [The data files](#the-data-files). |
 | [`snapshots/`](snapshots) | The files as they were on 4 and 7 December 2026; see [Verifying the record](#verifying-the-record). |
 | [`HASHES.txt`](HASHES.txt) | SHA-256 fingerprints. |
 
-The programs in `computation/`:
+### The programs
 
 | File | Purpose |
 |------|---------|
 | `bases.py`, `dcheck_lib.py` | Comes's elements, the decay matrix and its characteristic polynomial by a multi-modular method (numpy). |
 | `galois.py`, `ddf.py` | Search for the Galois certificate; degrees of the irreducible factors modulo a prime. |
 | `atoms.py`, `second_impl.py` | The finer splitting and the second derivation of each polynomial (FLINT). |
-| `newbase.py`, `newbase_checks.py` | The whole computation for one base with FLINT; used for bases 17 to 20. It writes `new_base<b>.json`, which is the file stored here as `base<b>.json`. |
+| `newbase.py`, `newbase_checks.py` | The whole computation for one base with FLINT; used for bases 17 to 20. It writes `new_base<b>.json`, which is the file stored in `data/` as `base<b>.json`. |
 | `verify_new.py` | Check of a result of `newbase.py` without FLINT. |
 | `finest.py` | Check that the finer splitting cannot be refined. |
 | `verify_cycle.py`, `reduction_check.py`, `kernel_flint.py` | String checks for the cyclotomic factor; the kernel computation. |
 | `crosscheck.py`, `crosscheck_cluster.py`, `check59.py` | Factor patterns recomputed with sympy and with FLINT. |
 
-The programs are run from inside `computation/`. They need Python 3 with numpy, sympy and
-python-flint (the results were produced with python-flint 0.9.0, FLINT 3.6.0). Small bases
-run in seconds on a laptop; base 20 took many hours and tens of gigabytes on a cluster.
+The programs read and write the data files in the current folder, so run them from inside
+`data/`, for example
+
+```
+cd data
+python ../code/verify_cycle.py 4 12      # the cycle behind the cyclotomic factor, bases 4 to 12
+python ../code/crosscheck.py 10          # refactor the base-10 polynomial at the certificate primes
+```
+
+They need Python 3 with numpy, sympy and python-flint (the results were produced with
+python-flint 0.9.0, FLINT 3.6.0). Small bases run in seconds on a laptop; base 20 took many
+hours and tens of gigabytes on a cluster.
+
+### The data files
+
+Each `data/base<b>.json` is one JSON object:
+
+| Key | Meaning |
+|-----|---------|
+| `base`, `elements` | The base and the number of Comes's elements. |
+| `x_power`, `cyclotomic` | The characteristic polynomial of the decay matrix is x<sup>`x_power`</sup> times the cyclotomic polynomials with the listed indices times the large factor. |
+| `factor` | Integer coefficients of the large factor, constant term first. Its degree is the degree of the growth rate. |
+| `certificate` | The evidence for the symmetric group: for each condition of Proposition 5.1 of the paper, the primes used and the degrees of the irreducible factors modulo each. |
+| `atoms`, `pairs`, `longest_atom`, `atom_x_power`, `atom_cyclotomic`, `atom_factor_equal`, `hypothesis_4_4` | Bases 17 to 20 only: the finer splitting and the check of the hypothesis of Theorem 4.4. For smaller bases these numbers are in the tables of the paper. |
 
 ## Verifying the record
 
