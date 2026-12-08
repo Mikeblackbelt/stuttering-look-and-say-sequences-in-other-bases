@@ -1,0 +1,1 @@
+{"base": 3, "elements": 15, "x_power": 5, "cyclotomic": [1, 2], "factor": [-27, 25, 12, -13, 0, 3, -3, -1, 1], "certificate": {"S_n": true, "irreducible": [[2, [3, 5]], [3, [1, 1, 6]]], "blocks": {"2": [2, [3, 5]], "4": [2, [3, 5]]}, "jordan": [2, 5, [3, 5]], "odd": [3, [1, 1, 6]]}}

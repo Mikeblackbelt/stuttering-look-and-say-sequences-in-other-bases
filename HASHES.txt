@@ -72,3 +72,7 @@ c553f9ac4d03e91a30368c15e851d096116422f81b1440286baa295e99b93945 *second_impl.py
 007d63a04dd77a201e7ba92675a477431d3c26eabfdc553e374c5d6a99b65b82 *verify_cycle.py
 3a988472f36dd24f05b05a5009616f62d4f6c7e267c1b7c111c214f1f3743eee *verify_new.py
 9ad53e26d1f2a21c17ef51b1f97c6b2cf12db629974bde7090631f60f96ff9a5  snapshot-2026-12-07.tar.gz
+
+# Release of 8 December 2026. Only the files that changed since 7 December are listed.
+1ffe86407f819c5ffc96f1f86f24cb3bbef63ff563a760dd68f1d29020b32f94 *paper.tex
+dc3bad53df28ea3b5452cf6446864a60461b1709b0838c76bdb55ec7b00310d4 *second_impl.py

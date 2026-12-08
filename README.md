@@ -2,7 +2,7 @@
 
 **Author:** Michael Matiychenko
 **Contact for this paper:** mem10068@nyu.edu
-**Status:** work in progress (December 2026). A preprint is written and is being circulated for comment.
+**Status:** preprint, 8 December 2026. The paper, the programs and the data are in this repository.
 
 ## What this is
 
@@ -12,14 +12,12 @@ is replaced by `n` copies of `n`, followed by `d`, with `n` written in base `b`.
 For base 10 he showed that the growth rate is an algebraic integer of degree 415, and he
 tabulated the degree for bases 2 to 11. The computation for base 12 did not finish.
 
-This project extends those results. This repository is a public record of what has been
-found so far. It does **not** contain the proofs, the code or the data; see
-[Verifying the record](#verifying-the-record) for how the private material is fingerprinted.
+This project extends those results to bases 2 to 20.
 
-## Results so far
+## Results
 
-Stated here without proof. "Computed" means established by exact computation and checked
-by a second, independent method. "Proved" means there is a written proof.
+"Computed" means established by exact computation and checked by a second, independent
+method. "Proved" means there is a written proof in the paper.
 
 1. **Degrees in new bases (computed).** The degree of the growth rate is
 
@@ -41,25 +39,51 @@ by a second, independent method. "Proved" means there is a written proof.
    than were previously used. With the finer splitting the cyclotomic factor above
    reduces to x - 1, and the large irreducible factor is unchanged.
 
-5. **The finer splitting cannot be refined (computed, bases 3 to 19).** No piece of the
+5. **The finer splitting cannot be refined (computed, bases 3 to 20).** No piece of the
    finer splitting splits further.
 
 To my knowledge none of these appears in the literature. If you know otherwise, please
-write to the address above or open an issue; that is exactly the kind of feedback this page is for.
+write to the address above or open an issue.
 
-## What is not here, and why
+## What is in this repository
 
-The proofs, the polynomials, the certificates and the code are being kept private until the
-paper is posted. They are available on request to anyone who wants to check the claims:
-write to mem10068@nyu.edu or open an issue on this repository.
+| Path | Contents |
+|------|----------|
+| [`paper/paper.tex`](paper/paper.tex) | The paper (LaTeX, `amsart`). |
+| [`computation/`](computation) | The programs and, for each base 2 to 20, a file `base<b>.json` with the polynomial (coefficients, constant term first) and its Galois certificate. |
+| [`snapshots/`](snapshots) | The files as they were on 4 and 7 December 2026; see [Verifying the record](#verifying-the-record). |
+| [`HASHES.txt`](HASHES.txt) | SHA-256 fingerprints. |
+
+The programs in `computation/`:
+
+| File | Purpose |
+|------|---------|
+| `bases.py`, `dcheck_lib.py` | Comes's elements, the decay matrix and its characteristic polynomial by a multi-modular method (numpy). |
+| `galois.py`, `ddf.py` | Search for the Galois certificate; degrees of the irreducible factors modulo a prime. |
+| `atoms.py`, `second_impl.py` | The finer splitting and the second derivation of each polynomial (FLINT). |
+| `newbase.py`, `newbase_checks.py` | The whole computation for one base with FLINT; used for bases 17 to 20. It writes `new_base<b>.json`, which is the file stored here as `base<b>.json`. |
+| `verify_new.py` | Check of a result of `newbase.py` without FLINT. |
+| `finest.py` | Check that the finer splitting cannot be refined. |
+| `verify_cycle.py`, `reduction_check.py`, `kernel_flint.py` | String checks for the cyclotomic factor; the kernel computation. |
+| `crosscheck.py`, `crosscheck_cluster.py`, `check59.py` | Factor patterns recomputed with sympy and with FLINT. |
+
+The programs are run from inside `computation/`. They need Python 3 with numpy, sympy and
+python-flint (the results were produced with python-flint 0.9.0, FLINT 3.6.0). Small bases
+run in seconds on a laptop; base 20 took many hours and tens of gigabytes on a cluster.
 
 ## Verifying the record
 
-[`HASHES.txt`](HASHES.txt) lists SHA-256 fingerprints of the private files: the paper, the
-working notes, the polynomial and certificate file for each base, and the code. There are two
-dated sets, one for 4 December 2026 (bases 2 to 16) and one for 7 December 2026 (bases 2 to 20).
-When the files are released, anyone can recompute the fingerprints and confirm that the files
-existed in that form on the dates of the corresponding commits.
+Before the paper was released, this repository held only statements of results and
+[`HASHES.txt`](HASHES.txt), a list of SHA-256 fingerprints of the files, in two dated sets
+(4 December 2026, bases 2 to 16; 7 December 2026, bases 2 to 20). The files behind those
+fingerprints are now in [`snapshots/`](snapshots), unchanged, so the fingerprints can be
+recomputed, for example with `sha256sum snapshots/2026-12-07/*`.
+
+Three kinds of fingerprinted file are not released: the working notes (`paper.html`,
+`RESULT.md`) and the two archives, which contain those notes. Their fingerprints stay in
+the list. A third set, dated 8 December 2026, gives the fingerprints of the two files that
+changed after 7 December: the paper and `second_impl.py` (a speed fix that does not change
+its results).
 
 ## Acknowledgements
 

@@ -1,0 +1,359 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{lettered}{Theorem}
+\renewcommand{\thelettered}{\Alph{lettered}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem*{corollary*}{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\cP}{\mathcal{P}}
+
+\title[Stuttering look and say sequences in other bases]{Stuttering look and say sequences in other bases: a finer splitting, a cyclotomic factor, and symmetric Galois groups}
+\author{Michael Matiychenko}
+\email{mem10068@nyu.edu}
+\address{Staten Island Technical High School, Staten Island, NY, USA}
+\date{December 8, 2026}
+\subjclass[2020]{Primary 11B85; Secondary 11R32, 68R15, 11Y40}
+\keywords{look and say sequence, Conway's constant, stuttering sequences, Galois group, cyclotomic factor, splitting}
+
+\begin{document}
+
+\begin{abstract}
+Comes introduced stuttering look and say sequences, in which a run $d^n$ is replaced by $n^n d$ with $n$ written in base $b$, and showed that for $b=10$ the growth rate is an algebraic integer of degree 415. We extend his computations and explain a feature of them. First, we compute the degree of the growth rate for $b=12$, which was left open, and for $13\le b\le 20$: the degrees are 584, 684, 803, 930, 1062, 1214, 1350, 1536 and 1677. Second, we compute that for each base $2\le b\le 20$ the Galois group of the minimal polynomial of the growth rate is the full symmetric group. Third, the characteristic polynomial of the decay matrix is divisible by $x^{2(b-2)}-1$; we prove this, under a reachability hypothesis verified for $4\le b\le 20$, by exhibiting a cycle of length $2(b-2)$. Finally we show that strings split in more places than previously used, namely after certain occurrences of the digit 2 (verified for $3\le b\le 20$), and we compute that with this finer splitting the factor $x^{2(b-2)}-1$ disappears for $b=3$ and $5\le b\le 20$, leaving only $x-1$. For $3\le b\le 20$ we also verify that the finer splitting cannot be refined further.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+In the look and say sequence $1, 11, 21, 1211, 111221,\dots$ each term describes the runs of the previous one. Conway \cite{conway} showed that the terms eventually split into 92 \emph{elements} which evolve independently, and that the ratio of the lengths of consecutive terms tends to $\lambda=1.3035\ldots$, the largest real root of an irreducible polynomial of degree 71. In 1997 he called $\lambda$ the record holder for ``the most complicated algebraic number from the silliest source'' (quoted in \cite{comes}).
+
+Comes \cite{comes} proposed a challenger. Write $d^n$ for a run of $n$ copies of the digit $d$. The usual rule is $d^n\to n\,d$; the \emph{stuttering} rule is
+\[ d^n \;\longrightarrow\; n^n d, \]
+where $n$ is written in base $b$ and repeated $n$ times. With seed 0 and $b=10$ the sequence begins $0,\,10,\,1110,\,333110,\,333322110,\dots$. Comes proved that its terms split into 714 common elements and that the growth rate is an algebraic integer of degree 415. He also tabulated the degree for $2\le b\le 11$, reported that the computation did not finish for $b=12$, and printed the characteristic polynomial of the decay matrix for $b=10$ as
+\[ x^{283}(x-1)(x+1)(x^2+1)(x^4+1)(x^8+1)\,p(x), \qquad \deg p = 415. \]
+This paper started from two questions about that formula. What is the Galois group of $p$? And why is the product of the small factors equal to $x^{16}-1$?
+
+A different variant, in which every digit of the description is written twice, is studied in \cite{brier}; there the growth rate is still Conway's constant.
+
+\subsection*{Results}
+Throughout, $b\ge 2$ is the base, $D_b$ is the decay matrix of the common elements of the stuttering sequence with seed 0, and $p_b$ is the minimal polynomial of the growth rate $\lambda_b$.
+
+\begin{lettered}[computed]\label{thm:A}
+For $b=12,13,\dots,20$ the degree of $\lambda_b$ is $584$, $684$, $803$, $930$, $1062$, $1214$, $1350$, $1536$, $1677$, and the number of common elements is $1043$, $1235$, $1459$, $1686$, $1989$, $2210$, $2510$, $2807$, $3158$.
+\end{lettered}
+
+\begin{lettered}[computed]\label{thm:B}
+For each $b$ with $2\le b\le 20$, the Galois group of $p_b$ over $\Q$ is the symmetric group on its roots. In particular the Galois group of Comes's polynomial of degree 415 is $S_{415}$.
+\end{lettered}
+
+\begin{lettered}\label{thm:C}
+Let $b\ge 4$. If the strings $A$ and $W(F_n)$ of Section~\ref{sec:cyclotomic} are common elements, then $x^{2(b-2)}-1$ divides the characteristic polynomial of $D_b$. The hypothesis holds for $4\le b\le 20$.
+\end{lettered}
+
+\begin{lettered}\label{thm:D}
+A string $LR$ splits whenever the last digit of $L$ is never the first digit of a descendant of $R$. For $3\le b\le 20$ this permits cuts after the digit 2 as well as after 0, and for $b=3$ and $5\le b\le 20$ the characteristic polynomial of the resulting decay matrix has cyclotomic part $x-1$, with the same large factor $p_b$. For $3\le b\le 20$ no atom of the resulting splitting splits further.
+\end{lettered}
+
+Theorems \ref{thm:A} and \ref{thm:B} and the second half of Theorem~\ref{thm:D} are statements about finitely many explicit integer matrices and polynomials; they are established by computation, described in Sections \ref{sec:splitting} and \ref{sec:galois} together with the checks we made. Theorem~\ref{thm:C} and the first half of Theorem~\ref{thm:D} are proved in Sections \ref{sec:splitting} and \ref{sec:cyclotomic}. The case $b=4$ is exceptional and is explained in Remark~\ref{rem:base4}. Open questions are collected in Section~\ref{sec:questions}.
+
+For Conway's original polynomial the Galois group is $S_{71}$; see \cite{mse}. With the criterion of Section~\ref{sec:galois} two primes suffice: the polynomial is irreducible modulo 5, and modulo 2 its irreducible factors have degrees $1, 1, 9, 11, 12, 37$, which gives a 37-cycle and an odd permutation. There the group is primitive simply because 71 is prime. The degrees here are composite in general, so primitivity needs a separate argument.
+
+\section{Setting}\label{sec:setting}
+
+Fix a base $b\ge 2$. A \emph{string} is a finite word in the digits $0,1,\dots,b-1$. Writing a string as a product of maximal runs $d_1^{n_1}d_2^{n_2}\cdots d_k^{n_k}$, its \emph{stutter} is the string
+\[ [n_1]^{n_1}d_1\,[n_2]^{n_2}d_2\cdots[n_k]^{n_k}d_k, \]
+where $[n]$ is the base-$b$ representation of $n$. We write $S_0=S$ and $S_{n+1}$ for the stutter of $S_n$, and call the $S_n$ the \emph{descendants} of $S$. Two facts are used constantly: the last digit of $S_n$ equals the last digit of $S$, and the first digit of $S_{n+1}$ is the leading digit of the length of the first run of $S_n$, hence nonzero.
+
+Following Conway and Comes, $S=LR$ \emph{splits} if $S_n=L_nR_n$ for all $n\ge 0$. Comes proves that $LR$ splits when $L$ ends in 0 and $R$ does not begin with 0, calls a string with no such split an \emph{element}, and shows that the descendants of the seed 0 are compounds of finitely many \emph{common elements}, namely those obtained from $10$ by repeatedly stuttering and splitting. The \emph{decay} of an element is the sequence of elements into which its stutter splits. The \emph{decay matrix} $D_b$ has $(i,j)$ entry the number of times element $i$ occurs in the decay of element $j$. The growth rate $\lambda_b$ is its largest real eigenvalue.
+
+\section{Splitting}\label{sec:splitting}
+
+\begin{lemma}\label{lem:split}
+Let $L$ be a string with last digit $c$ and let $R$ be a nonempty string. If no descendant $R_n$, $n\ge 0$, begins with $c$, then $LR$ splits.
+\end{lemma}
+
+\begin{proof}
+We show $(LR)_n=L_nR_n$ by induction on $n$. Suppose it holds for $n$. The last digit of $L_n$ is $c$ and the first digit of $R_n$ is not $c$, so the maximal runs of $L_nR_n$ are those of $L_n$ followed by those of $R_n$. The stutter is computed run by run, so $(LR)_{n+1}=L_{n+1}R_{n+1}$.
+\end{proof}
+
+Comes's splitting theorem is the case $c=0$: the first digit of $R_n$ is nonzero for $n\ge 1$, so only $n=0$ needs checking. For other digits the condition depends on $R$. Lemma~\ref{lem:period} below shows that among the descendants of $10$ each of the digits $1,3,4,\dots,b-1$ occurs as a first digit, but 2 never does. So for $R=10$ the condition of Lemma~\ref{lem:split} fails for every nonzero $c$ except $c=2$, which makes 2 the natural second candidate. In the computations, cuts were found only after 0 and 2 for $b=3$ and $b\ge 5$; for $b=4$ some occur after 3 as well.
+
+\subsection*{The finer splitting}
+We cut a string after every 0 that is followed by a nonzero digit, and after a digit $c\ne 0$ followed by a different digit whenever a simulation of a prefix of the remainder $R$ shows no descendant of $R$ beginning with $c$ for $6b+20$ steps. The simulation follows only a bounded prefix and declines to cut when it cannot decide, so the procedure may miss valid splits, and by itself it proves nothing. Starting from $10$ and closing under stutter and cutting, it produces a finite set of strings, the \emph{atoms}, for each base we examined. Every nonzero digit $c$ was tried in every base $3\le b\le 20$.
+
+That the cuts are valid splits is then certified by a finite check. Let $\cP$ be the smallest set of ordered pairs of atoms that contains every pair of adjacent atoms in the decay of an atom, and is closed under
+\[ (x,y)\;\longmapsto\;(\text{last atom of the decay of }x,\ \text{first atom of the decay of }y). \]
+The set of atoms is finite, so $\cP$ is finite and is computed by iterating this map until no new pair appears.
+
+\begin{lemma}\label{lem:pairs}
+If for every $(x,y)\in\cP$ the last digit of $x$ differs from the first digit of $y$, then every cut used is a valid split, and the atoms form a splitting of the stuttering sequence with seed 0.
+\end{lemma}
+
+\begin{proof}
+Consider a compound $a_1a_2\cdots a_r$ of atoms in which every adjacent pair lies in $\cP$. Since the junction digits differ, its stutter is the concatenation of the stutters of the $a_i$, which is the compound of their decays. Adjacent atoms in the result either lie in the decay of a single $a_i$, or are the last atom of the decay of $a_i$ and the first of the decay of $a_{i+1}$; both kinds lie in $\cP$. The claim follows by induction from the atom $10$.
+\end{proof}
+
+The hypothesis of Lemma~\ref{lem:pairs} holds for every $3\le b\le 20$; Table~\ref{tab:atoms} gives the sizes. For $b\ge 5$ the atoms end in 0 or 2 only. The atoms are not a refinement of the element set in the sense of having more members: a cut after 2 replaces several elements sharing a tail by one atom for the common prefix (as with the $W(T)$ of Section~\ref{sec:cyclotomic}), and it also creates pieces that were not elements, so the count goes either way. For $b=16$ the two counts happen to be equal, but the systems differ: the characteristic polynomials are $x^{899}(x^{28}-1)p_{16}$ and $x^{926}(x-1)p_{16}$.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{rrrrr}
+\toprule
+$b$ & elements & atoms & $|\cP|$ & longest atom (digits)\\
+\midrule
+3 & 15 & 16 & 43 & 16\\
+4 & 82 & 64 & 192 & 53\\
+5 & 96 & 94 & 251 & 108\\
+6 & 364 & 415 & 902 & 370\\
+7 & 422 & 383 & 916 & 524\\
+8 & 664 & 667 & 1440 & 1219\\
+9 & 575 & 535 & 1264 & 2193\\
+10 & 714 & 716 & 1587 & 45460\\
+11 & 859 & 826 & 1856 & 9031\\
+12 & 1043 & 1045 & 2257 & 203838\\
+13 & 1235 & 1195 & 2632 & 35952\\
+14 & 1459 & 1482 & 3157 & 50152\\
+15 & 1686 & 1639 & 3558 & 139622\\
+16 & 1989 & 1989 & 4186 & 188612\\
+17 & 2210 & 2155 & 4629 & 489774\\
+18 & 2510 & 2509 & 5268 & 5052641\\
+19 & 2807 & 2744 & 5846 & 1807886\\
+20 & 3158 & 3156 & 6590 & 13606808\\
+\bottomrule
+\end{tabular}
+\medskip
+\caption{Comes's elements, atoms of the finer splitting, the number of pairs in $\cP$, and the length in digits of the longest atom. For $b=4$ cuts after the digit 3 were also allowed.}\label{tab:atoms}
+\end{table}
+
+\subsection*{The finer splitting is the finest}
+For $3\le b\le 20$ we checked that no atom splits further. Let $s=LR$ be an atom cut at an interior position, and let $c$ be the last digit of $L$. Let $n$ be the first step at which $R_n$ begins with $c$. Up to step $n$ the junction digits differ, so $(LR)_m=L_mR_m$ for $m\le n$. At step $n$ the last run $c^{n_1}$ of $L_n$ and the first run $c^{n_2}$ of $R_n$ merge, so $(LR)_{n+1}$ contains $[n_1+n_2]^{n_1+n_2}c$ where $L_{n+1}R_{n+1}$ contains $[n_1]^{n_1}c\,[n_2]^{n_2}c$, with the same text before and after. Whenever these two strings differ, $LR$ does not split. For every interior position of every atom in the bases $3\le b\le 20$ such an $n$ exists and the two strings differ; the largest $n$ needed is 42, for $b=20$, where there are $1\,372\,052\,976$ positions. So in these bases the atoms are exactly the indivisible pieces.
+
+\section{The cyclotomic factor}\label{sec:cyclotomic}
+
+Write $[S]$ for the basis vector of an element $S$, so that $D_b[S]$ is the sum of $[e]$ over the elements $e$ in the decay of $S$. In this section ``element'' and ``decay'' refer to Comes's splitting. Define
+\[ A \;=\; (b-1)^{b}\,(b-2)^{b-1}\cdots 3^{4}\,2^{3}\,1^{2}\,0, \]
+the string in which each digit $d$ from $b-1$ down to 1 is repeated $d+1$ times, followed by a single 0. Let $A'$ be $A$ without its final 0, and for an element $T$ put $W(T)=A'\,2\,T$. Since $A'2$ contains no 0 and $T$ is an element, $W(T)$ is an element.
+
+\begin{lemma}\label{lem:A}
+For $b\ge 3$, the decay of $A$ consists of $b$ copies of $10$ followed by $A$.
+\end{lemma}
+
+\begin{proof}
+For $1\le d\le b-2$ the run $d^{d+1}$ becomes $(d+1)^{d+1}d$. The run $(b-1)^b$ has length $b=[10]$, so it becomes $(10)^b(b-1)$. The final 0 becomes $10$. Concatenating,
+\[ (10)^b\,(b-1)\,(b-1)^{b-1}(b-2)\,(b-2)^{b-2}(b-3)\cdots 3^3\,2\;2^2\,1\;1\,0 \;=\; (10)^b\,A . \]
+Each of the $b$ copies of $10$ is followed by a nonzero digit, so each splits off.
+\end{proof}
+
+\begin{lemma}\label{lem:W}
+Let $T$ be an element not beginning with 2, with decay $T_1,T_2,\dots,T_m$ in order. Then the decay of $W(T)$ is: $b$ copies of $10$, then $W(T_1)$, then $T_2,\dots,T_m$.
+\end{lemma}
+
+\begin{proof}
+In $A'\,2\,T$ the run before the 2 is $1^2$ and $T$ does not begin with 2, so the 2 is a run of length one and the runs of $W(T)$ are those of $A'$, then $2^1$, then those of $T$. As in Lemma~\ref{lem:A} the runs of $A'$ produce $(10)^b(b-1)^b\cdots 3^4\,2^3\,1$ (the last three runs $3^4$, $2^3$, $1^2$ giving $4^4 3$, $3^3 2$, $2^2 1$), and $2^1$ produces $1\,2$, which restores $1^2\,2$. Hence the stutter of $W(T)$ is $(10)^b\,A'\,2$ followed by the stutter of $T$. The stutter of $T$ begins with a nonzero digit and $A'2$ contains no 0, so the splits are the $b$ copies of $10$ and then exactly the splits of the stutter of $T$, with $A'2$ attached to $T_1$.
+\end{proof}
+
+\begin{corollary*}
+Let $T$ be an element not beginning with 2, and suppose that $T$, $A$ and $W(T)$ are common elements. Put $v(T)=[T]+[A]-[W(T)]$. Then $D_b\,v(T)=v(T_1)$, where $T_1$ is the first element of the decay of $T$.
+\end{corollary*}
+
+\begin{proof}
+By the two lemmas,
+\[ D_b v(T)=\big([T_1]+\cdots+[T_m]\big)+\big(b[10]+[A]\big)-\big(b[10]+[W(T_1)]+[T_2]+\cdots+[T_m]\big). \qedhere \]
+\end{proof}
+
+So the decay matrix acts on the vectors $v(T)$ through the map ``first element of the decay''. Let $F_0=10$ and let $F_{n+1}$ be the first element of the decay of $F_n$.
+
+\begin{lemma}\label{lem:period}
+Let $b\ge 3$. For $3\le k\le b-1$, $F_{2k-4}$ begins with the run $k^k$ and $F_{2k-3}$ with the run $k^{k+1}$. Consequently $F_{2b-4}=10$, the sequence $(F_n)$ has period exactly $2(b-2)$, and no $F_n$ begins with 2.
+\end{lemma}
+
+\begin{proof}
+The stutter is computed run by run, so the stutter of a prefix that ends at the end of a run is a prefix of the stutter; we therefore work with prefixes consisting of complete runs. A direct computation gives, in every base $b\ge 6$,
+\begin{gather*}
+F_0=10,\quad F_1=1^30,\quad F_2=3^31^20,\quad F_3=3^42^21^20,\quad F_4=4^4\,3\,2^51^20,\\
+F_5=4^5\,1\,3\,5^52^31^20,\quad F_6=5^5\,4\,1^3\,3\,5^6\cdots,
+\end{gather*}
+since no run in $F_0,\dots,F_5$ is longer than 5. This gives the claim for $k=3,4$ and the following statement for $k=5$:
+\begin{quote}
+$P_k$: $F_{2k-4}$ begins $k^k\,(k-1)\,1^3\,(k-2)$ and the next digit is not $k-2$.
+\end{quote}
+Assume $P_k$ with $5\le k\le b-1$. Stuttering the four displayed runs gives $k^k k$, $1\,(k-1)$, $3^3 1$, $1\,(k-2)$, so
+\[ F_{2k-3}\ \text{begins}\ \ k^{k+1}\,1\,(k-1)\,3^3\,1^2\,(k-2), \]
+using $k-1\ne 1,3$. If $k=b-1$ the leading run has length $b$, the stutter begins $1\,0\,1$, and its first element is $10$; so $F_{2b-4}=10$. If $k\le b-2$, stuttering again gives $(k+1)^{k+1}k$, $1\,1$, $1\,(k-1)$, $3^3 3$, so
+\[ F_{2k-2}\ \text{begins}\ \ (k+1)^{k+1}\,k\,1^3\,(k-1)\,3^4, \]
+which is $P_{k+1}$, the next digit 3 being different from $k-1$ because $k\ne 4$. This proves the first statement for $b\ge 6$; for $b=3,4,5$ it is checked directly. Finally $F_1=1^30\ne 10$ and $F_n$ begins with a digit at least 3 for $2\le n\le 2b-5$, so the period is exactly $2b-4$ and no $F_n$ begins with 2.
+\end{proof}
+
+\begin{theorem}\label{thm:cyclotomic}
+Let $b\ge 4$ and $L=2(b-2)$. Suppose $A$ and $W(F_n)$, $0\le n<L$, are common elements. Then $x^{L}-1$ divides the characteristic polynomial of $D_b$.
+\end{theorem}
+
+\begin{proof}
+The $F_n$ are common elements, being obtained from $10$ by decay. By the Corollary and Lemma~\ref{lem:period}, $D_b v(F_n)=v(F_{n+1})$ with indices modulo $L$. The string $W(F_n)$ begins $(b-1)^b(b-2)^{b-1}$ and contains $1^2\,2$, so it is different from $A$, and for $b\ge 4$ from every $F_m$; and the $W(F_n)$ are distinct. Thus $[W(F_n)]$ occurs in $v(F_n)$ and in no other $v(F_m)$, so the $L$ vectors are linearly independent. On their span $D_b$ is a cyclic shift of order $L$, whose characteristic polynomial is $x^L-1$.
+\end{proof}
+
+The hypothesis was verified for $4\le b\le 20$ by testing whether $A$ and each $W(F_n)$ occur in the list of common elements. We have no proof of it for all $b$: the way the first string of the form $W(T)$ arises among the descendants of 10 differs from base to base.
+
+\begin{remark}[The finer splitting removes the factor]\label{rem:finer}
+By Lemma~\ref{lem:split}, $W(T)=A'2\cdot T$ is a compound of the atom $A'2$ and $T$ whenever no descendant of $T$ begins with 2, which holds for $T=F_n$. So in the atom system the vectors $v(F_n)$ all become the single vector $[A'0]-[A'2]$, which is fixed by the decay. Computationally, for $b=3$ and $5\le b\le 20$ the characteristic polynomial of the atom decay matrix is $x^{k}(x-1)\,p_b(x)$ for some $k$, with the same $p_b$ as for $D_b$.
+\end{remark}
+
+\begin{remark}[The base 4, and what the factor counts]\label{rem:base4}
+For $b=3$ and $5\le b\le 20$ the map ``first element of the decay'' on the common elements has exactly one cycle, the cycle $(F_n)$, and the cyclotomic part of the characteristic polynomial of $D_b$ is exactly $x^{2(b-2)}-1$. For $b=4$ there is a second cycle, of length 5, through the element $1^20$, and the cyclotomic part is $\Phi_1^2\Phi_2^2\Phi_4\Phi_5$. For $3\le b\le 20$ we computed the kernel of the map sending each element to its vector of atoms; the decay acts on it with characteristic polynomial $x^{j}\prod_C (x^{|C|}-1)/(x-1)$, the product being over the cycles $C$ of the first-element map.
+\end{remark}
+
+An argument of the same kind, for the eigenvalue $-1$ of Conway's matrix, appears in a comment on \cite{johnston}.
+
+\section{Degrees and Galois groups}\label{sec:galois}
+
+\subsection{The polynomials}
+For each base we generated the common elements from $10$, formed $D_b$, computed its characteristic polynomial exactly, and removed the factor $x^k$ and all cyclotomic factors. The remaining factor $p_b$ is irreducible in every case (by the factor patterns below) and has $\lambda_b$ as a root. Table~\ref{tab:polys} lists the results. For $2\le b\le 11$ the element counts and degrees agree with \cite{comes}, and for $b=10$ the polynomial $p_{10}$ is the one printed there.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{rrrlrrl}
+\toprule
+$b$ & elements & $k$ & cyclotomic part & $\deg p_b$ & $p_b(0)$ & Galois group\\
+\midrule
+2 & 5 & 1 & $1$ & 4 & $-2$ & $S_4$\\
+3 & 15 & 5 & $x^2-1$ & 8 & $-27$ & $S_8$\\
+4 & 82 & 47 & $\Phi_1^2\Phi_2^2\Phi_4\Phi_5$ & 25 & $-2$ & $S_{25}$\\
+5 & 96 & 44 & $x^6-1$ & 46 & $-1$ & $S_{46}$\\
+6 & 364 & 135 & $x^8-1$ & 221 & $7$ & $S_{221}$\\
+7 & 422 & 192 & $x^{10}-1$ & 220 & $1$ & $S_{220}$\\
+8 & 664 & 342 & $x^{12}-1$ & 310 & $1296$ & $S_{310}$\\
+9 & 575 & 249 & $x^{14}-1$ & 312 & $-1$ & $S_{312}$\\
+10 & 714 & 283 & $x^{16}-1$ & 415 & $-11$ & $S_{415}$\\
+11 & 859 & 364 & $x^{18}-1$ & 477 & $2$ & $S_{477}$\\
+12 & 1043 & 439 & $x^{20}-1$ & 584 & $-13$ & $S_{584}$\\
+13 & 1235 & 529 & $x^{22}-1$ & 684 & $-32$ & $S_{684}$\\
+14 & 1459 & 632 & $x^{24}-1$ & 803 & $-690$ & $S_{803}$\\
+15 & 1686 & 730 & $x^{26}-1$ & 930 & $36$ & $S_{930}$\\
+16 & 1989 & 899 & $x^{28}-1$ & 1062 & $-665856$ & $S_{1062}$\\
+17 & 2210 & 966 & $x^{30}-1$ & 1214 & $60$ & $S_{1214}$\\
+18 & 2510 & 1128 & $x^{32}-1$ & 1350 & $53314$ & $S_{1350}$\\
+19 & 2807 & 1237 & $x^{34}-1$ & 1536 & $-88$ & $S_{1536}$\\
+20 & 3158 & 1445 & $x^{36}-1$ & 1677 & $20832$ & $S_{1677}$\\
+\bottomrule
+\end{tabular}
+\medskip
+\caption{The characteristic polynomial of $D_b$ is $x^k\cdot(\text{cyclotomic part})\cdot p_b$. The degrees for $b\ge 12$ and all the Galois groups are, to our knowledge, new.}\label{tab:polys}
+\end{table}
+
+The base-12 growth rate $\lambda_{12}=1.3988336699\ldots$ agrees with the value in \cite{comes}. The polynomials are too long to print; they are available, together with the certificates and the programs that produced and checked them, at \url{https://github.com/Mikeblackbelt/stuttering-look-and-say-sequences-in-other-bases}.
+
+\subsection{A criterion for the symmetric group}
+Let $f\in\Z[x]$ be monic of degree $n$. If $f$ is squarefree modulo a prime $p$ and factors there into irreducibles of degrees $n_1,\dots,n_r$, we call $(n_1,\dots,n_r)$ the \emph{pattern} at $p$. A factorisation $f=gh$ over $\Z$ reduces modulo $p$, so $\deg g$ is the sum of a sub-collection of the pattern at every such $p$. If $f$ is irreducible, with Galois group $G$ acting on its roots, then $G$ contains an element of cycle type $(n_1,\dots,n_r)$ (Dedekind; see e.g.\ \cite[Theorem~13.4.5]{cox}).
+
+\begin{proposition}\label{prop:Sn}
+Suppose the patterns of $f$ at some primes show the following.
+\begin{enumerate}
+\item[(i)] No integer $0<m<n$ is a sum of a sub-collection of the pattern at every one of the primes.
+\item[(ii)] For each divisor $d$ of $n$ with $1<d<n$ there is a pattern that is not compatible with a system of blocks of size $d$.
+\item[(iii)] Some pattern contains a prime $\ell\le n-3$ exactly once, and no other entry divisible by $\ell$.
+\item[(iv)] Some pattern has an odd number of even entries.
+\end{enumerate}
+Then $f$ is irreducible and its Galois group is $S_n$.
+\end{proposition}
+
+\begin{proof}
+By (i) and the remark on factorisations, $f$ is irreducible, so its Galois group $G$ is transitive. A permutation preserving a system of blocks of size $d$ permutes the blocks; a cycle of length $t$ on blocks covers $td$ points, which form cycles of the permutation of lengths divisible by $t$. So its cycle lengths can be partitioned into groups, each with all lengths divisible by some $t$ and with sum $td$. Condition (ii) says some element of $G$ admits no such partition, so $G$ is primitive. Raising the element in (iii) to the least common multiple of its other cycle lengths gives an $\ell$-cycle. A primitive group containing a cycle of prime length $\ell\le n-3$ contains $A_n$, by a theorem of Jordan \cite[Theorem~13.9]{wielandt}. By (iv) $G$ contains an odd permutation.
+\end{proof}
+
+\subsection{The certificates}
+For $b=10$ four primes suffice. The patterns of $p_{10}$ are as follows.
+
+\begin{center}
+\begin{tabular}{rlp{0.5\textwidth}}
+\toprule
+$p$ & pattern & use\\
+\midrule
+89 & $1, 1, 413$ & (i) with 59; (ii): a block containing a fixed point is a union of cycles including that point, of size 1, 2, 414 or 415, never 5 or 83\\
+59 & $10, 11, 12, 21, 38, 89, 234$ & (i): no sub-sum equals 1 or 2\\
+2 & $1, 7, 15, 19, 19, 95, 96, 163$ & (iii) with $\ell=163$\\
+17 & $2, 8, 187, 218$ & (iv): three even entries\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Hence the Galois group of Comes's polynomial is $S_{415}$. For the other bases a search over primes below 400 found patterns satisfying (i)--(iv) in each case; Table~\ref{tab:primes} lists the primes used. For $b=2$, $p_2=x^4-x^3-8x^2+8x-2$ and the group is $S_4$ (computed with SymPy's \texttt{galois\_group}).
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{rrllll}
+\toprule
+$b$ & $n$ & (i) moduli $p$ & (ii) moduli $p$ & (iii) $\ell$, modulus $p$ & (iv) modulus $p$\\
+\midrule
+3 & 8 & 2, 3 & 2 & $\ell=5$ at 2 & 3\\
+4 & 25 & 7, 11, 13, 17 & 7 & $\ell=5$ at 17 & 7\\
+5 & 46 & 3, 7 & 3 & $\ell=17$ at 3 & 3\\
+6 & 221 & 3, 5, 7, 11, 13 & 3 & $\ell=7$ at 5 & 3\\
+7 & 220 & 3, 11 & 3, 11 & $\ell=11$ at 11 & 3\\
+8 & 310 & 5, 7, 11, 13 & 5 & $\ell=29$ at 5 & 5\\
+9 & 312 & 2, 5 & 2 & $\ell=13$ at 3 & 17\\
+10 & 415 & 59, 89 & 89 & $\ell=163$ at 2 & 17\\
+11 & 477 & 3, 5, 17 & 3 & $\ell=61$ at 3 & 3\\
+12 & 584 & 2, 7, 11, 17 & 2 & $\ell=19$ at 2 & 7\\
+13 & 684 & 3, 7, 11, 13 & 3 & $\ell=137$ at 3 & 3\\
+14 & 803 & 2, 7, 11, 13 & 2 & $\ell=311$ at 2 & 2\\
+15 & 930 & 7, 11, 13, 19 & 7 & $\ell=859$ at 7 & 11\\
+16 & 1062 & 5, 11, 19 & 5 & $\ell=31$ at 5 & 5\\
+17 & 1214 & 3, 11, 13, 17 & 3 & $\ell=1163$ at 3 & 3\\
+18 & 1350 & 3, 5, 11 & 3 & $\ell=11$ at 3 & 3\\
+19 & 1536 & 3, 5, 7, 13 & 3 & $\ell=269$ at 3 & 3\\
+20 & 1677 & 5, 11, 13 & 5 & $\ell=137$ at 11 & 5\\
+\bottomrule
+\end{tabular}
+\medskip
+\caption{The primes $p$ modulo which $p_b$ is factored to obtain (i)--(iv). Every number in the table is such a modulus, except $\ell$, which is the length of the prime cycle in (iii): for example, for $b=10$ the pattern modulo 2 contains the entry 163 exactly once. In every row $\ell$ is prime, $\ell\le n-3$ (with equality for $b=3$), and no other entry of that pattern is divisible by $\ell$. The patterns themselves are in the data files.}\label{tab:primes}
+\end{table}
+
+\subsection{How the computations were checked}
+\begin{itemize}
+\item Each $p_b$ with $3\le b\le 16$ was derived a second time from an atom system as in Section~\ref{sec:splitting}, with the characteristic polynomial computed by FLINT \cite{flint}; the two derivations share only the stuttering rule. The results agree. A separate implementation, written from the definitions alone, repeated both derivations for every $3\le b\le 16$ and obtained the same $p_b$.
+\item For $17\le b\le 20$ the polynomials come from a second program. Each $p_b$ was obtained from Comes's elements and again from the atoms, with FLINT. It was then confirmed by a third computation, which rebuilds the elements with separate code and computes the characteristic polynomial by a multi-modular method without FLINT. The factor patterns were computed with FLINT and recomputed with a separate distinct-degree factorisation. The outside re-implementation mentioned above covers $b\le 16$ only.
+\item The decay table printed in \cite{comes} for $b=10$ has the characteristic polynomial stated there, and its factor of degree 415 equals our $p_{10}$.
+\item For $b\le 16$ the patterns were found with our own distinct-degree factorisation and every one was recomputed with FLINT, those for $b\le 9$ and $b=11$ also with SymPy. The patterns at 59 and 89 for $b=10$, used above in place of the ones the search found, were recomputed with SymPy and with FLINT.
+\item Lemmas \ref{lem:A}--\ref{lem:period} were checked on strings for $3\le b\le 18$.
+\end{itemize}
+
+\section{Questions}\label{sec:questions}
+
+\begin{enumerate}
+\item \textbf{Exactness.} Is the cyclotomic part of the characteristic polynomial of $D_b$ exactly $x^{2(b-2)}-1$ for every $b\ge 5$? The computations of Section~\ref{sec:cyclotomic} suggest that it comes down to three statements: the first-element map has a single cycle; a corresponding statement for the last atom, which gives the factor $x-1$; and $p_b$ has no cyclotomic factor. The first two are combinatorial. The third follows from irreducibility, which we know only base by base. We have not proved that these three statements imply exactness; the kernel computation behind this picture is a computation for $3\le b\le 20$, not a proof.
+\item \textbf{Convergence of prefixes.} For $b\ge 5$, does the first-element orbit of every element reach $10$? In experiments with several thousand starting strings per base, $5\le b\le 12$, it always did, within 23 steps. For $b=4$ it fails.
+\item \textbf{Reachability.} Are $A$ and the $W(F_n)$ common elements for every $b\ge 4$? This would make Theorem~\ref{thm:C} unconditional.
+\item \textbf{Symmetric groups.} Is the Galois group of $p_b$ the full symmetric group for every $b$? This is what one expects of a polynomial with no visible structure, and it holds for $b\le 20$.
+\item \textbf{Growth of the degree.} The degrees in Table~\ref{tab:polys} are not monotone (221, 220) and their differences are irregular. Is there a formula, or an asymptotic law, for $\deg p_b$? In the bases where we computed both ($b=3$ and $5\le b\le 20$) the atom system has the same $p_b$, so there the degree does not depend on which of the two splittings is used.
+\item \textbf{Is the finer splitting the finest in every base?} For $3\le b\le 20$ every atom of Section~\ref{sec:splitting} is indivisible. Is this so for every $b\ge 3$, with cuts after 0 and 2 only when $b\ge 5$? In the bases checked, a cut that fails does so within $2b+4$ steps, which suggests that a uniform argument exists.
+\item \textbf{Atom counts and parity.} In Table~\ref{tab:atoms} the number of atoms minus the number of elements is $-2,-39,-40,-33,-40,-47,-55,-63$ for odd $b=5,7,\dots,19$, and $51,3,2,2,23,0,-1,-2$ for even $b=6,8,\dots,20$. So in odd bases the cuts after 2 merge many elements into fewer atoms, while in even bases merging and the creation of new pieces nearly cancel. Why does the parity of $b$ matter, and is the number of atoms smaller than the number of elements for every odd $b\ge 5$?
+\end{enumerate}
+
+\subsection*{Acknowledgements}
+This research was supported, in part, by a grant of computer time from the City University of New York High Performance Computing Center under NSF Grants CNS-0855217, CNS-0958379 and ACI-1126113. The author is a student at Staten Island Technical High School; the work was carried out independently and was not supported by the school or by any other institution.
+
+The computations and the search for proofs were carried out with the assistance of an AI system (Claude, Anthropic); the author has checked all arguments and takes responsibility for the contents.
+
+\begin{thebibliography}{9}
+\bibitem{conway} J. H. Conway, The weird and wonderful chemistry of audioactive decay, in \emph{Open Problems in Communication and Computation}, Springer, New York, 1987, 173--188.
+\bibitem{comes} J. Comes, Stuttering look and say sequences and a challenger to Conway's most complicated algebraic number from the silliest source, arXiv:2206.11991, 2022.
+\bibitem{brier} \'E. Brier, R. G\'eraud-Stewart, D. Naccache, A. Pacco, E. Troiani, Stuttering Conway sequences are still Conway sequences, arXiv:2006.06837, 2020.
+\bibitem{johnston} N. Johnston, A derivation of Conway's degree-71 ``look-and-say'' polynomial, blog post, 2010, with comments. \url{http://njohnston.ca/2010/10/a-derivation-of-conways-degree-71-look-and-say-polynomial/}
+\bibitem{mse} Galois group of the polynomial of Conway's constant, Mathematics Stack Exchange, question 4658555, 2023. \url{https://math.stackexchange.com/questions/4658555}
+\bibitem{cox} D. A. Cox, \emph{Galois Theory}, 2nd ed., Wiley, 2012.
+\bibitem{wielandt} H. Wielandt, \emph{Finite Permutation Groups}, Academic Press, 1964.
+\bibitem{flint} The FLINT team, FLINT: Fast Library for Number Theory, version 3.6.0, \url{https://flintlib.org}.
+\end{thebibliography}
+
+\end{document}
