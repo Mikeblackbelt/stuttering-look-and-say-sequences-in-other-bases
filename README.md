@@ -83,7 +83,8 @@ Three kinds of fingerprinted file are not released: the working notes (`paper.ht
 `RESULT.md`) and the two archives, which contain those notes. Their fingerprints stay in
 the list. A third set, dated 8 December 2026, gives the fingerprints of the two files that
 changed after 7 December: the paper and `second_impl.py` (a speed fix that does not change
-its results).
+its results). The paper has two lines there; the second is the version in `paper/`, which
+differs from the first only in three layout fixes.
 
 ## Acknowledgements
 
@@ -96,4 +97,5 @@ system (Claude, Anthropic). The results were verified by independent computation
 
 ## Licence
 
-All rights reserved. See [`LICENSE`](LICENSE).
+The programs (`.py` files) are under the MIT licence. The paper, the notes and the data
+files are under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See [`LICENSE`](LICENSE).

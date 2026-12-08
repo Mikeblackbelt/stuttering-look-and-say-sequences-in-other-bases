@@ -76,3 +76,5 @@ c553f9ac4d03e91a30368c15e851d096116422f81b1440286baa295e99b93945 *second_impl.py
 # Release of 8 December 2026. Only the files that changed since 7 December are listed.
 1ffe86407f819c5ffc96f1f86f24cb3bbef63ff563a760dd68f1d29020b32f94 *paper.tex
 dc3bad53df28ea3b5452cf6446864a60461b1709b0838c76bdb55ec7b00310d4 *second_impl.py
+# The paper as submitted (layout fixes only, later on 8 December 2026).
+8ca02b50184865cc9b03c7a31528aa4be82cefec83486ad070c3acb8afe79b02 *paper.tex

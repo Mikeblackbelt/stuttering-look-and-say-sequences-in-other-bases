@@ -3,6 +3,7 @@
 \usepackage[utf8]{inputenc}
 \usepackage{amssymb,amsthm,mathtools}
 \usepackage{booktabs}
+\PassOptionsToPackage{hyphens}{url}
 \usepackage[hidelinks]{hyperref}
 
 \newtheorem{lettered}{Theorem}
@@ -156,7 +157,7 @@ Each of the $b$ copies of $10$ is followed by a nonzero digit, so each splits of
 \end{proof}
 
 \begin{lemma}\label{lem:W}
-Let $T$ be an element not beginning with 2, with decay $T_1,T_2,\dots,T_m$ in order. Then the decay of $W(T)$ is: $b$ copies of $10$, then $W(T_1)$, then $T_2,\dots,T_m$.
+Let $T$ be an element not beginning with 2, with decay $T_1,T_2,\allowbreak\dots,T_m$ in order. Then the decay of $W(T)$ is: $b$ copies of $10$, then $W(T_1)$, then $T_2,\dots,T_m$.
 \end{lemma}
 
 \begin{proof}
@@ -290,7 +291,7 @@ $p$ & pattern & use\\
 Hence the Galois group of Comes's polynomial is $S_{415}$. For the other bases a search over primes below 400 found patterns satisfying (i)--(iv) in each case; Table~\ref{tab:primes} lists the primes used. For $b=2$, $p_2=x^4-x^3-8x^2+8x-2$ and the group is $S_4$ (computed with SymPy's \texttt{galois\_group}).
 
 \begin{table}[ht]
-\centering
+\centering\small
 \begin{tabular}{rrllll}
 \toprule
 $b$ & $n$ & (i) moduli $p$ & (ii) moduli $p$ & (iii) $\ell$, modulus $p$ & (iv) modulus $p$\\
