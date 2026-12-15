@@ -117,6 +117,8 @@ ACI-1126113.
 The computations and the search for proofs were carried out with the assistance of an AI
 system (Claude, Anthropic). The results were verified by independent computations.
 
+<br>
+
 With Gratitude to *Yu*
 
 ## Licence
