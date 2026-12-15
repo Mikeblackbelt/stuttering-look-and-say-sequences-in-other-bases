@@ -117,6 +117,8 @@ ACI-1126113.
 The computations and the search for proofs were carried out with the assistance of an AI
 system (Claude, Anthropic). The results were verified by independent computations.
 
+With Gratitude to *Yu*
+
 ## Licence
 
 The programs (`.py` files) are under the MIT licence. The paper, the notes and the data
