@@ -78,3 +78,5 @@ c553f9ac4d03e91a30368c15e851d096116422f81b1440286baa295e99b93945 *second_impl.py
 dc3bad53df28ea3b5452cf6446864a60461b1709b0838c76bdb55ec7b00310d4 *second_impl.py
 # The paper as submitted (layout fixes only, later on 8 December 2026).
 8ca02b50184865cc9b03c7a31528aa4be82cefec83486ad070c3acb8afe79b02 *paper.tex
+# 14 December 2026: a line of thanks added to the Acknowledgements (no other change).
+867f0e43fe49e3a1f6ccdf02ab6b581c38ae0119fda98a1ddb0986c0a1957299 *paper.tex
