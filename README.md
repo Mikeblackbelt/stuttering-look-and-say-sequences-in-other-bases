@@ -49,7 +49,7 @@ write to the address above or open an issue.
 
 | Path | Contents |
 |------|----------|
-| [`paper/paper.tex`](paper/paper.tex) | The paper (LaTeX, `amsart`). |
+| [`paper/paper.tex`](paper/paper.tex), [`paper/paper.pdf`](paper/paper.pdf) | The paper (LaTeX, `amsart`) and a PDF compiled from it. |
 | [`code/`](code) | The programs. |
 | [`data/`](data) | For each base 2 to 20, a file `base<b>.json` with the polynomial and its Galois certificate; see [The data files](#the-data-files). |
 | [`snapshots/`](snapshots) | The files as they were on 4 and 7 December 2026; see [Verifying the record](#verifying-the-record). |
