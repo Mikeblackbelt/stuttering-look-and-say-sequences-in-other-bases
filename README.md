@@ -49,7 +49,7 @@ write to the address above or open an issue.
 
 | Path | Contents |
 |------|----------|
-| [`paper/paper.tex`](paper/paper.tex), [`paper/paper.pdf`](paper/paper.pdf) | The paper (LaTeX, `amsart`) and a PDF compiled from it. |
+| [`paper/paper.pdf`](paper/paper.pdf) | The paper. |
 | [`code/`](code) | The programs. |
 | [`data/`](data) | For each base 2 to 20, a file `base<b>.json` with the polynomial and its Galois certificate; see [The data files](#the-data-files). |
 | [`snapshots/`](snapshots) | The files as they were on 4 and 7 December 2026; see [Verifying the record](#verifying-the-record). |
@@ -105,8 +105,9 @@ Three kinds of fingerprinted file are not released: the working notes (`paper.ht
 `RESULT.md`) and the two archives, which contain those notes. Their fingerprints stay in
 the list. A third set, dated 8 December 2026, gives the fingerprints of the two files that
 changed after 7 December: the paper and `second_impl.py` (a speed fix that does not change
-its results). The paper has two lines there; the second is the version in `paper/`, which
-differs from the first only in three layout fixes.
+its results). The paper has two lines there; the second is the LaTeX source released on 8 December
+(still in the git history), which differs from the first only in three layout fixes. The
+paper in `paper/` is a later, revised version.
 
 ## Acknowledgements
 
